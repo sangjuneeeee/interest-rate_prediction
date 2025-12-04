@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ko">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>금리 예측 프로젝트 발표 자료</title>
+		<style>
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+			}
+
+			body {
+				font-family: "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
+				line-height: 1.6;
+				color: #333;
+				background: #f5f5f5;
+				padding: 20px;
+			}
+
+			.container {
+				max-width: 1200px;
+				margin: 0 auto;
+				background: white;
+				padding: 40px;
+				box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+				border-radius: 10px;
+			}
+
+			h1 {
+				color: #2c3e50;
+				border-bottom: 4px solid #3498db;
+				padding-bottom: 10px;
+				margin-bottom: 30px;
+				font-size: 2.5em;
+			}
+
+			h2 {
+				color: #34495e;
+				margin-top: 40px;
+				margin-bottom: 20px;
+				padding-left: 15px;
+				border-left: 5px solid #3498db;
+				font-size: 2em;
+			}
+
+			h3 {
+				color: #555;
+				margin-top: 30px;
+				margin-bottom: 15px;
+				font-size: 1.5em;
+			}
+
+			h4 {
+				color: #666;
+				margin-top: 20px;
+				margin-bottom: 10px;
+				font-size: 1.2em;
+			}
+
+			p {
+				margin-bottom: 15px;
+				line-height: 1.8;
+			}
+
+			ul,
+			ol {
+				margin-left: 30px;
+				margin-bottom: 20px;
+			}
+
+			li {
+				margin-bottom: 8px;
+				line-height: 1.8;
+			}
+
+			table {
+				width: 100%;
+				border-collapse: collapse;
+				margin: 20px 0;
+				box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+				font-size: 0.95em;
+			}
+
+			th {
+				background: #3498db;
+				color: white;
+				padding: 12px;
+				text-align: left;
+				font-weight: bold;
+			}
+
+			td {
+				padding: 10px 12px;
+				border-bottom: 1px solid #ddd;
+			}
+
+			tr:hover {
+				background: #f5f5f5;
+			}
+
+			tr:last-child td {
+				border-bottom: none;
+			}
+
+			.visualization {
+				margin: 30px 0;
+				text-align: center;
+				background: #fafafa;
+				padding: 20px;
+				border-radius: 8px;
+				box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+			}
+
+			.visualization img {
+				max-width: 100%;
+				height: auto;
+				border-radius: 5px;
+				box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+			}
+
+			.visualization-caption {
+				margin-top: 15px;
+				font-size: 1.1em;
+				font-weight: bold;
+				color: #2c3e50;
+			}
+
+			.visualization-interpretation {
+				margin-top: 15px;
+				padding: 15px;
+				background: #e8f4f8;
+				border-left: 4px solid #3498db;
+				border-radius: 5px;
+				text-align: left;
+			}
+
+			.visualization-interpretation h4 {
+				color: #2c3e50;
+				margin-bottom: 10px;
+			}
+
+			.visualization-interpretation ul {
+				margin-left: 20px;
+			}
+
+			code {
+				background: #f4f4f4;
+				padding: 2px 6px;
+				border-radius: 3px;
+				font-family: "Courier New", monospace;
+				font-size: 0.9em;
+			}
+
+			pre {
+				background: #2c3e50;
+				color: #ecf0f1;
+				padding: 15px;
+				border-radius: 5px;
+				overflow-x: auto;
+				margin: 20px 0;
+				font-size: 0.9em;
+			}
+
+			hr {
+				border: none;
+				border-top: 2px solid #ecf0f1;
+				margin: 40px 0;
+			}
+
+			.footer {
+				text-align: center;
+				margin-top: 50px;
+				padding-top: 20px;
+				border-top: 2px solid #ecf0f1;
+				color: #7f8c8d;
+			}
+
+			.variable-name {
+				font-weight: bold;
+				color: #2c3e50;
+			}
+
+			.variable-desc {
+				color: #7f8c8d;
+				font-size: 0.9em;
+			}
+
+			.highlight-box {
+				background: #fff3cd;
+				padding: 15px;
+				border-left: 4px solid #ffc107;
+				border-radius: 5px;
+				margin: 20px 0;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="container">
+			<h1>금리 예측 프로젝트 발표 자료</h1>
+			<p>> <strong>프로젝트</strong>: 연준 기준금리 예측 모델 개발</p>
+			<p>> <strong>작성자</strong>: 2020039047 박상준</p>
+			<p>> <strong>작성일</strong>: 2025-12-04</p>
+			<hr />
+			<h2>1. 프로젝트 개요</h2>
+			<h3>연구 목적</h3>
+			<p><strong>왜 금리 예측인가?</strong></p>
+			<ul>
+				<li>S&P 500은 우상향 추세로 예측이 상대적으로 무의미</li>
+				<li><strong>금리가 시장 유동성에 결정적 영향</strong></li>
+				<li>연준의 금리 결정이 투자 의사결정에 핵심적 역할</li>
+			</ul>
+			<p><strong>연구 목표:</strong></p>
+			<ul>
+				<li>다음 달 금리 예측 모델 구축</li>
+				<li>금리 결정 요인 분석</li>
+				<li>금리와 주가 관계 분석</li>
+			</ul>
+			<h3>데이터</h3>
+			<ul>
+				<li><strong>기간</strong>: 2010-01-01 ~ 2025-12-03 (약 16년)</li>
+				<li><strong>데이터 포인트</strong>: 약 4,000개 (일별) → 약 190개 (월별 집계)</li>
+				<li><strong>변수 수</strong>: 9개 거시경제 지표</li>
+			</ul>
+			<hr />
+			<h2>2. 사용한 변수</h2>
+			<h3>목표 변수</h3>
+			<ul>
+				<li>
+					<strong
+						><span class="variable-name">Federal_Funds_Rate</span>
+						<span class="variable-desc">(연준 기준금리)</span></strong
+					>
+					(연준 기준금리): 시장 유동성 조절
+				</li>
+			</ul>
+			<h3>입력 변수</h3>
+			<ul>
+				<li>
+					<strong
+						><span class="variable-name">Unemployment_Rate</span>
+						<span class="variable-desc">(실업률)</span></strong
+					>
+					(실업률): 노동시장 상황
+				</li>
+				<li>
+					<strong
+						><span class="variable-name">CPI</span>
+						<span class="variable-desc">(소비자물가지수)</span>,
+						<span class="variable-name">Core_CPI</span>
+						<span class="variable-desc">(핵심 CPI)</span></strong
+					>
+					(소비자물가지수, 핵심 <span class="variable-name">CPI</span>
+					<span class="variable-desc">(소비자물가지수)</span>): 인플레이션 측정
+				</li>
+				<li>
+					<strong
+						><span class="variable-name">VIX</span>
+						<span class="variable-desc">(변동성 지수)</span></strong
+					>
+					(변동성 지수): 시장 불안감 지표
+				</li>
+				<li>
+					<strong
+						><span class="variable-name">DXY</span>
+						<span class="variable-desc">(달러 지수)</span></strong
+					>
+					(달러 지수): 달러 강도
+				</li>
+				<li>
+					<strong
+						><span class="variable-name">Gold</span>
+						<span class="variable-desc">(금값)</span></strong
+					>
+					(금값): 안전자산 수요
+				</li>
+				<li>
+					<strong
+						><span class="variable-name">WTI</span>
+						<span class="variable-desc">(WTI 원유)</span></strong
+					>
+					(<span class="variable-name">WTI</span>
+					<span class="variable-desc">(WTI 원유)</span> 원유): 미국 텍사스 원유 기준 가격, 주로 미국
+					내 수요 반영
+				</li>
+				<li>
+					<strong
+						><span class="variable-name">Brent</span>
+						<span class="variable-desc">(Brent 원유)</span></strong
+					>
+					(<span class="variable-name">Brent</span>
+					<span class="variable-desc">(Brent 원유)</span> 원유): 북해 원유 기준 가격, 글로벌 원유
+					가격의 기준
+				</li>
+				<li>
+					<strong>차이점</strong>: WTI는 미국 내 수요 중심, Brent는 글로벌 기준 (유럽, 아시아 등)
+				</li>
+			</ul>
+			<hr />
+			<h2>3. 상관관계 분석</h2>
+
+			<div class="visualization">
+				<img src="visualizations/interest_rate_correlation.png" alt="금리와 각 변수 간 상관계수" />
+				<div class="visualization-caption">금리와 각 변수 간 상관계수</div>
+				<div class="visualization-interpretation">
+					<h4>📊 해석:</h4>
+					<ul>
+						<li>
+							<strong>Core_CPI (핵심 CPI)</strong>: 0.7933 - 가장 강한 양의 상관관계
+							<ul>
+								<li>인플레이션이 금리 결정에 가장 중요</li>
+							</ul>
+						</li>
+						<li><strong>CPI (소비자물가지수)</strong>: 0.7879 - 강한 양의 상관관계</li>
+						<li>
+							<strong>DXY (달러 지수)</strong>: 0.7031 - 강한 양의 상관관계
+							<ul>
+								<li>달러 강세 → 금리 상승</li>
+							</ul>
+						</li>
+						<li>
+							<strong>Unemployment_Rate (실업률)</strong>: -0.4862 - 음의 상관관계
+							<ul>
+								<li>실업률 상승 → 금리 인하 압력</li>
+							</ul>
+						</li>
+						<li>
+							<strong>VIX (변동성 지수)</strong>: -0.5199 - 음의 상관관계
+							<ul>
+								<li>시장 불안 → 금리 인하 압력</li>
+							</ul>
+						</li>
+					</ul>
+				</div>
+			</div>
+
+			<table>
+				<thead>
+					<tr>
+						<th>변수</th>
+						<th>상관계수</th>
+						<th>의미</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							<strong
+								><span class="variable-name">CPI</span>
+								<span class="variable-desc">(소비자물가지수)</span></strong
+							>
+						</td>
+						<td><strong>0.8523</strong></td>
+						<td>가장 강한 양의 상관관계</td>
+					</tr>
+					<tr>
+						<td>
+							<strong
+								><span class="variable-name">Core_CPI</span>
+								<span class="variable-desc">(핵심 CPI)</span></strong
+							>
+						</td>
+						<td><strong>0.8469</strong></td>
+						<td>인플레이션과 금리 강한 상관관계</td>
+					</tr>
+					<tr>
+						<td>
+							<strong
+								><span class="variable-name">SP500</span>
+								<span class="variable-desc">(S&P 500 지수)</span></strong
+							>
+						</td>
+						<td><strong>0.7599</strong></td>
+						<td>주가 상승 → 금리 인상 압력</td>
+					</tr>
+					<tr>
+						<td>
+							<strong
+								><span class="variable-name">Unemployment_Rate</span>
+								<span class="variable-desc">(실업률)</span></strong
+							>
+						</td>
+						<td><strong>-0.5838</strong></td>
+						<td>실업률 상승 → 금리 인하 압력</td>
+					</tr>
+				</tbody>
+			</table>
+			<p><strong>핵심 발견:</strong></p>
+			<ul>
+				<li>
+					<strong
+						>인플레이션(<span class="variable-name">CPI</span>
+						<span class="variable-desc">(소비자물가지수)</span>,
+						<span class="variable-name">Core_CPI</span>
+						<span class="variable-desc">(핵심 CPI)</span>)이 금리 결정에 가장 중요</strong
+					>
+					(약 0.85)
+				</li>
+				<li>실업률은 음의 상관관계 (-0.58)</li>
+			</ul>
+			<hr />
+			<h2>4. 금리 결정 이유 분석</h2>
+
+			<div class="visualization">
+				<img src="visualizations/rate_decision_analysis.png" alt="금리 결정별 변수 변화 분석" />
+				<div class="visualization-caption">금리 결정별 변수 변화 분석</div>
+				<div class="visualization-interpretation">
+					<h4>📊 해석:</h4>
+					<ul>
+						<li>
+							<strong>금리 인하 시</strong>
+							<ul>
+								<li>실업률 급등 (+16.16%) → 고용 시장 악화</li>
+								<li>VIX 급등 (+18.50%) → 시장 불안 증가</li>
+								<li>→ 경제 둔화 신호로 금리 인하</li>
+							</ul>
+						</li>
+						<li>
+							<strong>금리 인상 시</strong>
+							<ul>
+								<li>CPI 상승 (+0.45%) → 인플레이션 압력</li>
+								<li>실업률 거의 변화 없음 → 고용 시장 양호</li>
+								<li>→ 인플레이션 억제를 위한 금리 인상</li>
+							</ul>
+						</li>
+						<li>
+							<strong>금리 동결 시</strong>
+							<ul>
+								<li>모든 변수가 안정적 변화 (0.5% 이하)</li>
+								<li>→ 현재 금리 수준 유지</li>
+							</ul>
+						</li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="visualization">
+				<img src="visualizations/rate_decision_causality.png" alt="금리 결정 전후관계 분석" />
+				<div class="visualization-caption">금리 결정 전후관계 분석</div>
+				<div class="visualization-interpretation">
+					<h4>📊 해석 (실제 시각화 기준):</h4>
+					<ul>
+						<li>
+							<strong>그래프 설명</strong>: 0은 금리 결정 시점, -1, -2는 결정 전 1개월, 2개월 전,
+							+1은 결정 후 1개월
+						</li>
+						<li>
+							<strong>실업률 (좌상단 그래프)</strong> - 금리 인하 시 (초록색)
+							<ul>
+								<li>1개월 전: 3.93% → 결정 시점: 4.90% (+0.97%p 상승)</li>
+								<li>결정 후 1개월: 5.51% (+0.61%p 추가 상승)</li>
+								<li>
+									→ <strong>실업률 상승이 금리 인하의 원인</strong>이지만, 금리 인하 후에도 실업률이
+									계속 상승
+								</li>
+								<li>
+									→ <strong>이유</strong>: 금리 인하는 선제적 조치이며, 효과는 시차가 있음 (몇 개월
+									후에 나타남)
+								</li>
+								<li>→ 금리 인하는 미래 경제 회복을 위한 선제적 조치</li>
+							</ul>
+						</li>
+						<li>
+							<strong>CPI (우상단 그래프)</strong> - 금리 인상 시 (빨간색)
+							<ul>
+								<li>1개월 전부터 상승 → 금리 인상 결정</li>
+								<li>→ <strong>인플레이션 압력이 금리 인상의 선행 요인</strong></li>
+							</ul>
+						</li>
+						<li>
+							<strong>VIX (좌하단 그래프)</strong> - 금리 인하 시 (초록색)
+							<ul>
+								<li>1개월 전부터 상승 → 금리 인하 결정</li>
+								<li>→ <strong>시장 불안 증가가 금리 인하의 선행 요인</strong></li>
+							</ul>
+						</li>
+					</ul>
+				</div>
+			</div>
+
+			<h3>금리 인하 시</h3>
+			<ul>
+				<li>
+					<strong>실업률 상승</strong> (1개월 전 3.93% → 결정 시점 4.90%) →
+					<strong>선행 요인</strong>
+				</li>
+				<li>
+					<strong
+						><span class="variable-name">VIX</span>
+						<span class="variable-desc">(변동성 지수)</span> 상승</strong
+					>
+					(시장 불안 증가) → <strong>선행 요인</strong>
+				</li>
+				<li>금리 인하 후에도 실업률이 일시적으로 상승 (효과 시차 3-6개월)</li>
+			</ul>
+			<h3>금리 인상 시</h3>
+			<ul>
+				<li>
+					<strong
+						><span class="variable-name">CPI</span>
+						<span class="variable-desc">(소비자물가지수)</span> 상승</strong
+					>
+					(인플레이션 압력) → <strong>선행 요인</strong>
+				</li>
+				<li>실업률 안정, 시장 안정 → 금리 인상 여유</li>
+			</ul>
+			<hr />
+			<h2>5. 클러스터링 및 분류</h2>
+			<h3>클러스터링 (K=10)</h3>
+
+			<div class="visualization">
+				<img
+					src="visualizations/clustering_pca.png"
+					alt="K-means 클러스터링 결과 (PCA 2D 시각화)"
+				/>
+				<div class="visualization-caption">K-means 클러스터링 결과 (PCA 2D 시각화)</div>
+				<div class="visualization-interpretation">
+					<h4>📊 해석:</h4>
+					<ul>
+						<li>7차원 거시경제 변수를 2차원으로 축소</li>
+						<li>10개 클러스터가 명확히 구분됨</li>
+						<li>각 클러스터는 서로 다른 경제 상태를 나타냄</li>
+					</ul>
+				</div>
+			</div>
+
+			<p><strong>목적</strong>: 유사한 거시경제 환경을 그룹으로 묶어 금리 결정 패턴 파악</p>
+			<p><strong>주요 클러스터:</strong></p>
+			<ul>
+				<li>클러스터 1: 고금리-고인플레이션 (2022-2023, 평균 금리 5.05%)</li>
+				<li>클러스터 2: 저금리-고변동성 (2020 코로나19, 평균 금리 0.07%)</li>
+			</ul>
+			<h3>분류</h3>
+			<ul>
+				<li><strong>목적</strong>: 금리 변화 방향 예측 (인하/인상/동결)</li>
+				<li>
+					<strong>결과</strong>: 인하 13개월 (6.8%), 동결 150개월 (78.1%), 인상 29개월 (15.1%)
+				</li>
+			</ul>
+			<hr />
+			<h2>6. 금리 예측 모델</h2>
+			<h3>모델 선택: Random Forest</h3>
+			<p><strong>선택 이유:</strong></p>
+			<ol>
+				<li>시차 변수로 시계열 특성 간접 반영</li>
+				<li>비선형 관계 포착</li>
+				<li>특징 중요도 제공</li>
+			</ol>
+			<h3>모델 성능</h3>
+			<ul>
+				<li><strong>Test R²</strong>: 0.5091 (약 51%의 분산 설명)</li>
+				<li><strong>Test RMSE</strong>: 0.36%</li>
+			</ul>
+
+			<div class="visualization">
+				<img src="visualizations/interest_rate_prediction.png" alt="연준 기준금리 예측 결과" />
+				<div class="visualization-caption">연준 기준금리 예측 결과</div>
+				<div class="visualization-interpretation">
+					<h4>📊 해석:</h4>
+					<ul>
+						<li><strong>학습 데이터</strong>: Train R² = 0.9925 (거의 완벽한 학습)</li>
+						<li><strong>테스트 데이터</strong>: Test R² = 0.5853 (합리적 성능)</li>
+						<li>2024-2025년 금리 예측</li>
+						<li>일부 시점에서 오차 있으나 전반적으로 양호</li>
+					</ul>
+				</div>
+			</div>
+
+			<h3>특징 중요도</h3>
+
+			<div class="visualization">
+				<img
+					src="visualizations/interest_rate_feature_importance.png"
+					alt="연준 기준금리 예측 특징 중요도"
+				/>
+				<div class="visualization-caption">연준 기준금리 예측 특징 중요도</div>
+				<div class="visualization-interpretation">
+					<h4>📊 해석:</h4>
+					<ul>
+						<li>
+							<strong>인플레이션 변수</strong>: 약 70%
+							<ul>
+								<li>Core_CPI_lag2 (18.56%), CPI_lag2 (18.19%) 등</li>
+							</ul>
+						</li>
+						<li><strong>고용률 변수</strong>: 약 12%</li>
+						<li><strong>기타</strong>: 금값 (4.4%), 유가 (3.3%)</li>
+						<li>과거 인플레이션 추세가 현재 금리에 큰 영향</li>
+					</ul>
+				</div>
+			</div>
+
+			<p><strong>상위 특징:</strong></p>
+			<ol>
+				<li>
+					<span class="variable-name">Core_CPI_lag2</span>
+					<span class="variable-desc">(2개월 전 핵심 CPI)</span> (18.56%)
+				</li>
+				<li>
+					<span class="variable-name">Core_CPI_lag1</span>
+					<span class="variable-desc">(1개월 전 핵심 CPI)</span> (18.22%)
+				</li>
+				<li>
+					<span class="variable-name">CPI_lag2</span>
+					<span class="variable-desc">(2개월 전 CPI)</span> (18.19%)
+				</li>
+				<li>
+					<span class="variable-name">CPI_lag1</span>
+					<span class="variable-desc">(1개월 전 CPI)</span> (14.58%)
+				</li>
+				<li>
+					<span class="variable-name">Unemployment_Rate_lag1</span>
+					<span class="variable-desc">(1개월 전 실업률)</span> (7.03%)
+				</li>
+			</ol>
+			<p><strong>해석:</strong></p>
+			<ul>
+				<li><strong>인플레이션이 금리 결정에 가장 중요</strong> (약 70%)</li>
+				<li>과거 인플레이션 추세가 현재 금리에 큰 영향</li>
+			</ul>
+			<hr />
+			<h2>7. 금리와 S&P 500 관계</h2>
+
+			<div class="visualization">
+				<img src="visualizations/rate_sp500_relationship.png" alt="금리와 S&P 500 관계" />
+				<div class="visualization-caption">금리와 S&P 500 관계</div>
+				<div class="visualization-interpretation">
+					<h4>📊 해석:</h4>
+					<ul>
+						<li>
+							<strong>위 그래프</strong>: 금리와 S&P 500 시계열 비교
+							<ul>
+								<li>금리 상승 → S&P 500 하락 경향</li>
+								<li>금리 하락 → S&P 500 상승 경향</li>
+							</ul>
+						</li>
+						<li>
+							<strong>중간 그래프</strong>: 금리 변화와 S&P 500 수익률 산점도
+							<ul>
+								<li>금리 인하(초록) → 주가 상승</li>
+								<li>금리 인상(빨강) → 주가 하락</li>
+								<li>음의 상관관계 확인</li>
+							</ul>
+						</li>
+						<li>
+							<strong>아래 그래프</strong>: 금리 결정별 S&P 500 수익률 분포
+							<ul>
+								<li>인하: 평균 +1.28% (양수)</li>
+								<li>인상: 평균 -0.47% (음수)</li>
+								<li>동결: 평균 +1.69% (가장 높음)</li>
+							</ul>
+						</li>
+					</ul>
+				</div>
+			</div>
+
+			<table>
+				<thead>
+					<tr>
+						<th>금리 결정</th>
+						<th>평균 수익률</th>
+						<th>개수</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td><strong>인하</strong></td>
+						<td><strong>+1.28%</strong></td>
+						<td>13개</td>
+					</tr>
+					<tr>
+						<td><strong>동결</strong></td>
+						<td><strong>+1.24%</strong></td>
+						<td>149개</td>
+					</tr>
+					<tr>
+						<td><strong>인상</strong></td>
+						<td><strong>+0.04%</strong></td>
+						<td>29개</td>
+					</tr>
+				</tbody>
+			</table>
+			<p><strong>핵심 발견:</strong></p>
+			<ul>
+				<li>금리 인하 → 주가 상승 (+1.28%)</li>
+				<li>금리 인상 → 주가 거의 변화 없음 (+0.04%)</li>
+			</ul>
+			<hr />
+			<h2>8. 결과 및 결론</h2>
+			<h3>주요 성과</h3>
+			<p><strong>모델 성능:</strong></p>
+			<ul>
+				<li>Test R² = 0.5091 (약 51%의 분산 설명)</li>
+				<li>Test RMSE = 0.36%</li>
+			</ul>
+			<p><strong>주요 발견사항:</strong></p>
+			<ol>
+				<li>
+					<strong>인플레이션이 금리 결정에 가장 중요</strong> (상관계수 0.85, 특징 중요도 70%)
+				</li>
+				<li><strong>금리 인하 시 주가 상승</strong> (평균 +1.28%)</li>
+				<li><strong>실업률 상승과 시장 불안</strong>이 금리 인하의 주요 요인</li>
+				<li><strong>인플레이션 압력</strong>이 금리 인상의 주요 요인</li>
+			</ol>
+			<h3>한계 및 개선 방안</h3>
+			<p><strong>한계:</strong></p>
+			<ul>
+				<li>시계열 순서를 직접 고려하지 않음</li>
+				<li>외생 변수 미고려 (뉴스, 정치적 사건)</li>
+			</ul>
+			<p><strong>개선 방안:</strong></p>
+			<ul>
+				<li>시계열 모델 추가 (LSTM, Transformer)</li>
+				<li>뉴스 감성 분석 추가</li>
+			</ul>
+			<hr />
+			<p><strong>감사합니다!</strong></p>
+			<div class="footer">
+				<p>금리 예측 프로젝트 - 2025</p>
+			</div>
+		</div>
+	</body>
+</html>
