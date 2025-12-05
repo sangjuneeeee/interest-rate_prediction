@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="ko">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>삼성전자 주가 예측 프로젝트</title>
+		<style>
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+			}
+			body {
+				font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+				line-height: 1.6;
+				color: #333;
+				background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+				padding: 20px;
+			}
+			.container {
+				max-width: 1200px;
+				margin: 0 auto;
+				background: white;
+				border-radius: 10px;
+				box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+				overflow: hidden;
+			}
+			.header {
+				background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+				color: white;
+				padding: 40px;
+				text-align: center;
+			}
+			.header h1 {
+				font-size: 2.5em;
+				margin-bottom: 10px;
+			}
+			.header p {
+				font-size: 1.2em;
+				opacity: 0.9;
+			}
+			.content {
+				padding: 40px;
+			}
+			.section {
+				margin-bottom: 50px;
+				padding: 30px;
+				background: #f8f9fa;
+				border-radius: 8px;
+				border-left: 5px solid #667eea;
+			}
+			.section h2 {
+				color: #667eea;
+				font-size: 2em;
+				margin-bottom: 20px;
+				padding-bottom: 10px;
+				border-bottom: 2px solid #667eea;
+			}
+			.section h3 {
+				color: #764ba2;
+				font-size: 1.5em;
+				margin-top: 25px;
+				margin-bottom: 15px;
+			}
+			.section p {
+				margin-bottom: 15px;
+				font-size: 1.1em;
+				line-height: 1.8;
+			}
+			.section ul,
+			.section ol {
+				margin-left: 30px;
+				margin-bottom: 20px;
+			}
+			.section li {
+				margin-bottom: 10px;
+				font-size: 1.1em;
+			}
+			.image-container {
+				text-align: center;
+				margin: 30px 0;
+				background: white;
+				padding: 20px;
+				border-radius: 8px;
+				box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+			}
+			.image-container img {
+				max-width: 100%;
+				height: auto;
+				border-radius: 5px;
+			}
+			.image-container p {
+				margin-top: 10px;
+				font-style: italic;
+				color: #666;
+			}
+			.table-container {
+				overflow-x: auto;
+				margin: 20px 0;
+			}
+			table {
+				width: 100%;
+				border-collapse: collapse;
+				background: white;
+				border-radius: 8px;
+				overflow: hidden;
+				box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+			}
+			th,
+			td {
+				padding: 15px;
+				text-align: left;
+				border-bottom: 1px solid #ddd;
+			}
+			th {
+				background: #667eea;
+				color: white;
+				font-weight: bold;
+			}
+			tr:hover {
+				background: #f5f5f5;
+			}
+			.highlight {
+				background: #fff3cd;
+				padding: 20px;
+				border-radius: 8px;
+				border-left: 4px solid #ffc107;
+				margin: 20px 0;
+			}
+			.highlight strong {
+				color: #856404;
+			}
+			.metric-box {
+				display: inline-block;
+				background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+				color: white;
+				padding: 20px 30px;
+				border-radius: 8px;
+				margin: 10px;
+				text-align: center;
+				min-width: 200px;
+			}
+			.metric-box .value {
+				font-size: 2em;
+				font-weight: bold;
+				margin-bottom: 5px;
+			}
+			.metric-box .label {
+				font-size: 1em;
+				opacity: 0.9;
+			}
+			.prediction-box {
+				background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+				color: white;
+				padding: 30px;
+				border-radius: 10px;
+				text-align: center;
+				margin: 30px 0;
+			}
+			.prediction-box h3 {
+				color: white;
+				margin-bottom: 20px;
+			}
+			.prediction-box .price {
+				font-size: 3em;
+				font-weight: bold;
+				margin: 20px 0;
+			}
+			.prediction-box .change {
+				font-size: 1.5em;
+				margin-top: 10px;
+			}
+			.code-block {
+				background: #2d2d2d;
+				color: #f8f8f2;
+				padding: 20px;
+				border-radius: 8px;
+				overflow-x: auto;
+				font-family: "Courier New", monospace;
+				margin: 20px 0;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="container">
+			<div class="header">
+				<h1>삼성전자 주가 예측 프로젝트</h1>
+				<p>머신러닝을 활용한 주가 예측 모델 개발</p>
+				<p style="margin-top: 10px; font-size: 0.9em">작성일: 2025년 12월 04일</p>
+			</div>
+
+			<div class="content">
+				<!-- 1. 데이터 설명 -->
+				<div class="section">
+					<h2>1. 데이터 설명</h2>
+
+					<h3>데이터 개요</h3>
+					<p>
+						본 프로젝트는 <strong>2010년 1월 1일부터 2025년 12월 3일까지</strong> 약 16년간의
+						데이터를 수집하여 삼성전자 주가를 예측합니다.
+					</p>
+
+					<div class="metric-box">
+						<div class="value">4,209</div>
+						<div class="label">총 데이터 포인트</div>
+					</div>
+					<div class="metric-box">
+						<div class="value">24</div>
+						<div class="label">변수 수</div>
+					</div>
+					<div class="metric-box">
+						<div class="value">16년</div>
+						<div class="label">데이터 기간</div>
+					</div>
+
+					<h3>사용한 지표</h3>
+					<ul>
+						<li>
+							<strong>주가 및 거래량</strong>: 삼성전자 주가, 거래량, 코스피 지수, 코스닥 지수
+						</li>
+						<li><strong>관련 주식</strong>: SK하이닉스, 엔비디아, 애플, 인텔</li>
+						<li><strong>반도체 지표</strong>: SOXX, SMH (반도체 ETF), NASDAQ</li>
+						<li><strong>거시경제</strong>: 원/달러 환율, 한국 변동성 지수</li>
+						<li><strong>시장 지표</strong>: VIX, DXY, 금값</li>
+						<li><strong>금리</strong>: 미국 연준 기준금리, 미국 10년/2년 국채 수익률</li>
+					</ul>
+
+					<div class="highlight">
+						<strong>📋 제외한 데이터:</strong><br />
+						• <strong>재무제표 데이터</strong>: 분기별 재무제표(매출, 영업이익, 순이익 등)는
+						yfinance에서 최근 1-2년 데이터만 제공되어 전체 기간(2010-2025) 데이터가 부족하여
+						제외했습니다.
+					</div>
+
+					<div class="image-container">
+						<img src="visualizations/samsung_price_timeseries.png" alt="삼성전자 주가 시계열" />
+						<p>그림 1. 삼성전자 주가 시계열 (2010-2025)</p>
+					</div>
+				</div>
+
+				<!-- 2. 데이터 전처리 -->
+				<div class="section">
+					<h2>2. 데이터 전처리</h2>
+
+					<h3>전처리 과정</h3>
+					<ol>
+						<li><strong>데이터 수집</strong>: Yahoo Finance와 FRED API를 통해 다양한 지표 수집</li>
+						<li><strong>데이터 병합</strong>: 일별 기준으로 모든 데이터 통합</li>
+						<li>
+							<strong>결측치 처리</strong>: Forward fill과 Backward fill을 사용하여 결측치 보간
+						</li>
+						<li><strong>이상치 처리</strong>: 무한대 값 제거 및 정규화</li>
+						<li><strong>데이터 검증</strong>: 결측치 없음 확인, 데이터 타입 일치 확인</li>
+					</ol>
+
+					<div class="highlight">
+						<strong>✅ 전처리 결과:</strong><br />
+						• 결측치: 없음<br />
+						• 최종 데이터: 4,209개 행, 24개 변수<br />
+						• 데이터 기간: 2010-01-01 ~ 2025-12-04
+					</div>
+				</div>
+
+				<!-- 3. 데이터 분석 -->
+				<div class="section">
+					<h2>3. 데이터 분석</h2>
+
+					<h3>상관관계 분석</h3>
+					<p>
+						삼성전자 주가와 각 변수 간의 상관관계를 분석한 결과입니다. 절댓값 기준으로 정렬되어
+						있습니다:
+					</p>
+
+					<div class="table-container">
+						<table>
+							<thead>
+								<tr>
+									<th>순위</th>
+									<th>변수</th>
+									<th>상관계수</th>
+									<th>의미</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td>1</td>
+									<td>NASDAQ</td>
+									<td>0.929</td>
+									<td>나스닥 지수와 매우 높은 상관관계</td>
+								</tr>
+								<tr>
+									<td>2</td>
+									<td>SOXX</td>
+									<td>0.917</td>
+									<td>반도체 ETF와 높은 상관관계</td>
+								</tr>
+								<tr>
+									<td>3</td>
+									<td>Apple</td>
+									<td>0.903</td>
+									<td>애플 주가와 높은 상관관계</td>
+								</tr>
+								<tr>
+									<td>4</td>
+									<td>KOSPI</td>
+									<td>0.898</td>
+									<td>코스피 지수와 높은 상관관계</td>
+								</tr>
+								<tr>
+									<td>5</td>
+									<td>SMH</td>
+									<td>0.860</td>
+									<td>반도체 ETF와 높은 상관관계</td>
+								</tr>
+								<tr>
+									<td>6</td>
+									<td>KOSDAQ</td>
+									<td>0.857</td>
+									<td>코스닥 지수와 높은 상관관계</td>
+								</tr>
+								<tr>
+									<td>7</td>
+									<td>SK_Hynix</td>
+									<td>0.806</td>
+									<td>SK하이닉스 주가와 높은 상관관계</td>
+								</tr>
+								<tr>
+									<td>8</td>
+									<td>Gold</td>
+									<td>0.693</td>
+									<td>금값과 중간 정도 상관관계</td>
+								</tr>
+								<tr>
+									<td>9</td>
+									<td>DXY</td>
+									<td>0.692</td>
+									<td>달러 지수와 중간 정도 상관관계</td>
+								</tr>
+								<tr>
+									<td>10</td>
+									<td>Intel</td>
+									<td>0.655</td>
+									<td>인텔 주가와 중간 정도 상관관계</td>
+								</tr>
+								<tr>
+									<td>11</td>
+									<td>KRW_USD</td>
+									<td>0.654</td>
+									<td>원/달러 환율과 중간 정도 상관관계</td>
+								</tr>
+								<tr>
+									<td>12</td>
+									<td>US_Fed_Rate</td>
+									<td>0.650</td>
+									<td>미국 연준 기준금리와 중간 정도 상관관계</td>
+								</tr>
+								<tr>
+									<td>13</td>
+									<td>NVIDIA</td>
+									<td>0.647</td>
+									<td>엔비디아 주가와 중간 정도 상관관계</td>
+								</tr>
+								<tr>
+									<td>14</td>
+									<td>US_2Y_Treasury</td>
+									<td>0.630</td>
+									<td>미국 2년 국채 수익률과 중간 정도 상관관계</td>
+								</tr>
+								<tr>
+									<td>15</td>
+									<td>US_10Y_Treasury</td>
+									<td>0.274</td>
+									<td>미국 10년 국채 수익률과 낮은 상관관계</td>
+								</tr>
+								<tr>
+									<td>16</td>
+									<td>Samsung_Reconciled_Cost_Of_Revenue</td>
+									<td>0.225</td>
+									<td>조정된 매출원가와 낮은 상관관계</td>
+								</tr>
+								<tr>
+									<td>17</td>
+									<td>Samsung_Volume</td>
+									<td>0.175</td>
+									<td>거래량과 낮은 상관관계</td>
+								</tr>
+								<tr>
+									<td>18</td>
+									<td>KR_Volatility</td>
+									<td>0.153</td>
+									<td>한국 변동성 지수와 낮은 상관관계</td>
+								</tr>
+								<tr>
+									<td>19</td>
+									<td>Samsung_Net_Income</td>
+									<td>-0.115</td>
+									<td>순이익과 약한 음의 상관관계</td>
+								</tr>
+								<tr>
+									<td>20</td>
+									<td>Samsung_Operating_Income</td>
+									<td>-0.085</td>
+									<td>영업이익과 약한 음의 상관관계</td>
+								</tr>
+								<tr>
+									<td>21</td>
+									<td>Samsung_Total_Revenue</td>
+									<td>0.080</td>
+									<td>총 매출과 매우 낮은 상관관계</td>
+								</tr>
+								<tr>
+									<td>22</td>
+									<td>Samsung_Operating_Revenue</td>
+									<td>0.080</td>
+									<td>영업 수익과 매우 낮은 상관관계</td>
+								</tr>
+								<tr>
+									<td>23</td>
+									<td>VIX</td>
+									<td>-0.001</td>
+									<td>변동성 지수와 거의 무관</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+
+					<div class="image-container">
+						<img src="visualizations/correlation_heatmap.png" alt="상관계수 히트맵" />
+						<p>그림 2. 변수 간 상관계수 히트맵</p>
+					</div>
+
+					<div class="image-container">
+						<img src="visualizations/top_correlations.png" alt="상위 상관관계" />
+						<p>그림 3. 삼성전자 주가와 상위 상관관계 변수</p>
+					</div>
+
+					<h3>주요 발견사항</h3>
+					<ul>
+						<li>글로벌 기술주/반도체 지표(NASDAQ, SOXX, Apple)와 매우 높은 상관관계 (0.9 이상)</li>
+						<li>한국 시장 지표(KOSPI)도 높은 상관관계 (0.898)</li>
+						<li>변동성 지표(VIX)는 거의 무관 (-0.001)</li>
+						<li>관련 주식(SK하이닉스, NVIDIA)도 높은 상관관계</li>
+					</ul>
+				</div>
+
+				<!-- 4. 사용한 기법 -->
+				<div class="section">
+					<h2>4. 사용한 기법</h2>
+
+					<h3>특징 공학 (Feature Engineering)</h3>
+					<p>시계열 데이터의 특성을 반영하여 다음과 같은 특징을 생성했습니다:</p>
+
+					<ul>
+						<li>
+							<strong>시차 변수 (Lag Features)</strong>
+							<ul>
+								<li>1일, 2일, 3일, 5일, 7일, 10일, 14일, 21일, 30일 전 값</li>
+								<li>과거 정보를 명시적으로 입력</li>
+							</ul>
+						</li>
+						<li>
+							<strong>이동평균 (Moving Averages)</strong>
+							<ul>
+								<li>7일, 14일, 30일, 60일, 90일 이동평균</li>
+								<li>단기/중기/장기 트렌드 파악</li>
+							</ul>
+						</li>
+						<li>
+							<strong>변화율 (Returns)</strong>
+							<ul>
+								<li>일일, 주간(7일), 월간(30일) 수익률</li>
+								<li>주가 변동의 방향과 크기 파악</li>
+							</ul>
+						</li>
+						<li>
+							<strong>변동성 (Volatility)</strong>
+							<ul>
+								<li>7일, 30일 롤링 표준편차</li>
+								<li>시장 변동성 측정</li>
+							</ul>
+						</li>
+						<li>
+							<strong>상대적 지표</strong>
+							<ul>
+								<li>삼성전자 주가 대비 다른 지표들의 비율</li>
+								<li>상대적 가치 평가</li>
+							</ul>
+						</li>
+					</ul>
+
+					<div class="highlight">
+						<strong>총 특징 수:</strong> 196개<br />
+						<strong>최종 샘플 수:</strong> 4119개
+					</div>
+				</div>
+
+				<!-- 5. 주가 예측 모델 -->
+				<div class="section">
+					<h2>5. 주가 예측 모델 (과거 데이터 기반)</h2>
+
+					<h3>모델의 목적</h3>
+					<p>
+						과거 데이터를 학습하여 <strong>테스트 기간의 주가를 예측</strong>하는 모델입니다. 시계열
+						데이터를 시간 순서대로 분할(80% 학습, 20% 테스트)하여 모델의 일반화 성능을 평가합니다.
+					</p>
+
+					<h3>회귀 모델 (Regression Models)</h3>
+					<p>
+						주가 예측은 연속적인 값을 예측하는 <strong>회귀 문제</strong>이므로 회귀 모델을
+						사용했습니다.
+					</p>
+
+					<h3>1. Random Forest Regressor</h3>
+					<ul>
+						<li><strong>특징</strong>: 앙상블 기법, 비선형 관계 포착, 특징 중요도 제공</li>
+						<li>
+							<strong>하이퍼파라미터</strong>:
+							<ul>
+								<li>n_estimators: 100</li>
+								<li>max_depth: 15</li>
+								<li>min_samples_split: 5</li>
+								<li>min_samples_leaf: 2</li>
+							</ul>
+						</li>
+					</ul>
+
+					<h3>2. XGBoost Regressor</h3>
+					<ul>
+						<li><strong>특징</strong>: 그래디언트 부스팅, 높은 예측 성능, 정규화 기능</li>
+						<li>
+							<strong>하이퍼파라미터</strong>:
+							<ul>
+								<li>n_estimators: 100</li>
+								<li>max_depth: 6</li>
+								<li>learning_rate: 0.1</li>
+								<li>subsample: 0.8</li>
+								<li>colsample_bytree: 0.8</li>
+							</ul>
+						</li>
+					</ul>
+
+					<h3>3. 앙상블 모델 (Ensemble)</h3>
+					<ul>
+						<li><strong>방법</strong>: Random Forest와 XGBoost 예측값의 평균</li>
+						<li><strong>장점</strong>: 두 모델의 장점 결합, 더 안정적인 예측</li>
+					</ul>
+
+					<div class="image-container">
+						<img src="visualizations/feature_importance.png" alt="특징 중요도" />
+						<p>그림 4. 특징 중요도 분석 (상위 20개)</p>
+					</div>
+
+					<h3>주요 특징 중요도</h3>
+					<ul>
+						<li><strong>Samsung_Price_lag1</strong>: 1일 전 주가가 가장 중요 (약 95%)</li>
+						<li><strong>Samsung_Price_ma7</strong>: 7일 이동평균 (약 1.5%)</li>
+						<li><strong>Samsung_Price_lag2</strong>: 2일 전 주가 (약 1.5%)</li>
+						<li>과거 주가 정보가 예측에 가장 중요함</li>
+					</ul>
+				</div>
+
+				<!-- 6. 주가 예측 모델 성능 -->
+				<div class="section">
+					<h2>6. 주가 예측 모델 성능</h2>
+
+					<h3>평가 방법</h3>
+					<p>
+						과거 데이터를 시간 순서대로 80% 학습, 20% 테스트로 분할하여 모델을 평가했습니다. 테스트
+						기간은 <strong>과거의 특정 시점</strong>이며, 실제 주가 값이 존재하므로 예측 정확도를
+						정량적으로 평가할 수 있습니다.
+					</p>
+
+					<h3>성능 지표</h3>
+					<p>모델 성능은 다음과 같은 지표로 평가했습니다:</p>
+					<ul>
+						<li><strong>R² (결정계수)</strong>: 모델의 설명력 (1에 가까울수록 좋음)</li>
+						<li><strong>RMSE (평균 제곱근 오차)</strong>: 예측 오차의 크기 (작을수록 좋음)</li>
+						<li><strong>MAE (평균 절대 오차)</strong>: 예측 오차의 평균 (작을수록 좋음)</li>
+					</ul>
+
+					<div class="table-container">
+						<table>
+							<thead>
+								<tr>
+									<th>모델</th>
+									<th>학습 R²</th>
+									<th>테스트 R²</th>
+									<th>테스트 RMSE</th>
+									<th>테스트 MAE</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td><strong>Random Forest</strong></td>
+									<td>0.9999</td>
+									<td><strong>0.7688</strong></td>
+									<td>5526.51원</td>
+									<td>2401.38원</td>
+								</tr>
+								<tr>
+									<td><strong>XGBoost</strong></td>
+									<td>1.0000</td>
+									<td><strong>0.7386</strong></td>
+									<td>5876.12원</td>
+									<td>2612.91원</td>
+								</tr>
+								<tr>
+									<td><strong>앙상블</strong></td>
+									<td>1.0000</td>
+									<td><strong>0.7557</strong></td>
+									<td>5681.26원</td>
+									<td>2454.56원</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+
+					<div class="highlight">
+						<strong>🏆 최고 모델:</strong> RandomForest<br />
+						<strong>테스트 R²:</strong> 0.7688 (약 76.9% 설명력)<br />
+						<strong>테스트 RMSE:</strong> 5527원<br />
+						<strong>테스트 MAE:</strong> 2401원
+					</div>
+
+					<div class="image-container">
+						<img src="visualizations/prediction_results.png" alt="예측 결과" />
+						<p>그림 5. 모델별 예측 결과 비교 (테스트 기간)</p>
+					</div>
+
+					<div class="image-container">
+						<img src="visualizations/prediction_scatter.png" alt="예측 산점도" />
+						<p>그림 6. 예측 vs 실제 산점도</p>
+					</div>
+				</div>
+
+				<!-- 7. 미래 주가 예측 및 예측값 -->
+				<div class="section">
+					<h2>7. 미래 주가 예측 및 예측값</h2>
+
+					<h3>미래 예측 방법론</h3>
+					<p>
+						미래 주가 예측은 <strong>별도의 모델을 사용하는 것이 아니라</strong>, 앞서 학습한 주가
+						예측 모델(Random Forest, XGBoost)을 그대로 사용합니다. 다만
+						<strong>사용 방법이 다릅니다</strong>:
+					</p>
+					<ol>
+						<li>
+							<strong>모델 사용</strong>: 과거 데이터로 학습한 주가 예측 모델을 그대로 사용 (재학습
+							없음)
+						</li>
+						<li>
+							<strong>순차적 예측</strong>: 각 날짜마다 예측 수행, 이전 예측값을 다음 예측에 활용,
+							특징 재계산
+						</li>
+						<li>
+							<strong>다른 지표 추정</strong>: NASDAQ, KOSPI 등도 미래 값이 필요하므로 최근 트렌드를
+							기반으로 추정
+						</li>
+						<li><strong>앙상블 예측</strong>: Random Forest와 XGBoost 예측값의 평균</li>
+					</ol>
+
+					<h4>트렌드 기반 추정 방법 (다른 지표)</h4>
+					<p>NASDAQ, KOSPI, SK Hynix 등 다른 지표들의 미래 값을 추정하는 방법:</p>
+					<ul>
+						<li>
+							<strong>최근 10일 일일 변화율 평균 계산</strong>: 각 지표의 최근 10일간 일일 변화율을
+							계산하여 평균 트렌드 산출
+						</li>
+						<li>
+							<strong>트렌드 적용 조건</strong>: 변화율이 -10% ~ +10% 범위 내이면 트렌드를 적용하여
+							미래 값 추정
+						</li>
+						<li>
+							<strong>안전장치</strong>: 변화율이 범위를 벗어나면(급등/급락) 최근 값을 그대로 사용
+						</li>
+					</ul>
+					<div
+						class="highlight"
+						style="background-color: #f0f8ff; padding: 15px; border-left: 4px solid #4a90e2"
+					>
+						<strong>예시:</strong> NASDAQ 최근 10일 평균 일일 변화율이 +0.2%라면<br />
+						내일 예상 NASDAQ = 현재 NASDAQ × (1 + 0.002) = 현재 값의 1.002배
+					</div>
+
+					<div class="highlight">
+						<strong>핵심 차이점:</strong><br />
+						• 주가 예측 모델: 과거 데이터의 실제값으로 특징 생성 → 예측<br />
+						• 미래 예측: 예측값을 데이터에 추가 → 특징 재계산 → 다음 예측<br />
+						• <strong>같은 모델, 다른 사용 방법</strong>
+					</div>
+
+					<div class="highlight">
+						<strong>⚠️ 주의사항:</strong><br />
+						• 미래 예측은 실제값이 없어 정확한 평가가 어려움<br />
+						• 다른 지표들(NASDAQ, KOSPI 등)은 모델로 예측하지 않고 단순 트렌드 기반으로 추정하여
+						정확도가 낮음<br />
+						• 예측 기간이 길어질수록 오차가 누적되어 정확도 저하<br />
+						• Walk-forward validation으로 간접 검증 (평균 RMSE 약 3,500원)
+					</div>
+
+					<h3>미래 예측 결과 (한 달 후까지)</h3>
+					<p>
+						현재 시점(2025년 12월 04일)을 기준으로 향후 약 1개월(22 영업일)의 주가를 예측했습니다.
+					</p>
+
+					<div class="prediction-box">
+						<h3>한 달 후 예측 주가</h3>
+						<div class="price">100,819원</div>
+						<div class="change">
+							현재: 104,500원 → 예측: 100,819원<br />
+							예상 변화율: <strong>-3.52%</strong>
+						</div>
+					</div>
+
+					<div class="image-container">
+						<img src="predictions/future_predictions.png" alt="미래 예측" />
+						<p>그림 7. 삼성전자 주가 미래 예측 (한 달 후까지)</p>
+					</div>
+				</div>
+
+				<!-- 8. 예측값 해석 -->
+				<div class="section">
+					<h2>8. 예측값 해석</h2>
+
+					<h3>예측 결과 분석</h3>
+					<ul>
+						<li><strong>현재 주가</strong>: 104,500원 (2025년 12월 04일)</li>
+						<li><strong>1달 후 예측</strong>: 100,819원 (2026년 01월 02일)</li>
+						<li><strong>예상 변화율</strong>: -3.52%</li>
+						<li><strong>예측 범위</strong>: 100,498원 ~ 104,282원</li>
+					</ul>
+
+					<h3>예측의 한계</h3>
+					<div class="highlight">
+						<strong>⚠️ 주의사항:</strong><br />
+						• 이 예측은 과거 패턴 기반이며, 실제 주가는 다양한 요인에 의해 변동할 수 있습니다.<br />
+						• 급등/급락 구간은 예측이 어려울 수 있습니다.<br />
+						• 다른 지표들(NASDAQ, KOSPI 등)도 미래 값을 추정하여 사용했습니다.<br />
+						• 뉴스, 실적 발표 등 외부 요인은 반영되지 않았습니다.<br />
+					</div>
+
+					<h3>예측 정확도 검증</h3>
+					<p>Walk-forward validation을 통해 과거 시점에서 미래를 예측하는 방식으로 검증했습니다:</p>
+					<ul>
+						<li>
+							<strong>검증 방식</strong>: 과거 시점(2023-2025)에서 그 시점까지의 데이터로 학습 →
+							1개월 미래 예측 → 실제값과 비교
+						</li>
+						<li><strong>검증 결과</strong>: 평균 RMSE 약 3,500원, 평균 MAE 약 3,000원</li>
+						<li><strong>해석</strong>: 미래 예측은 매우 어려우며, 급등/급락 구간에서 오차가 큼</li>
+					</ul>
+				</div>
+
+				<!-- 결론 -->
+				<div class="section">
+					<h2>개선할 점</h2>
+					<ul>
+						<li><strong>데이터 확장</strong>: 뉴스/감성 분석 데이터, 재무제표 데이터 추가</li>
+						<li>
+							<strong>모델 개선</strong>: 딥러닝 모델(LSTM, Transformer) 시도, 다른 지표들도 별도
+							모델로 예측
+						</li>
+						<li>
+							<strong>예측 방법론</strong>: 변동성 고려한 예측 구간 제공, 앙상블 가중치 최적화
+						</li>
+						<li>
+							<strong>검증 강화</strong>: 더 긴 기간의 Walk-forward validation, 방향성 예측 정확도
+							평가
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</body>
+</html>
